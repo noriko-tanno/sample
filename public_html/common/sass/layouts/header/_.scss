@@ -1,0 +1,76 @@
+@charset "utf-8";
+@use "../../global/_" as g;
+.l-header {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 10;
+	width: 100%;
+	background: g.$white;
+
+	&__inner {
+		display: flex;
+		align-items: center;
+		max-width: 1200px;
+		height: 80px;
+		margin: 0 auto;
+		padding: 0 20px;
+
+		@include g.smMin {
+			justify-content: space-between;
+		}
+		@include g.smMax {
+			height: 50px;
+			padding: 0 15px;
+		}
+	}
+	&-logo {
+		flex: 0 0 210px;
+		line-height: 0;
+
+		@include g.smMax {
+			flex: 0 0 150px;
+		}
+		&__link {
+			display: block;
+
+			.__elem {
+				width: 100%;
+			}
+		}
+	}
+	&-menu {
+		position: relative;
+		width: 28px;
+		height: 22px;
+		z-index: 10;
+		margin-left: auto;
+		cursor: pointer;
+		@include g.transition;
+		
+		@include g.smMin {
+			display: none;
+		}
+		&__item {
+			display: inline-block;
+			position: absolute;
+			left: 0;
+			width: 100%;
+			height: 2px;
+			background: g.$baseColor;
+			@include g.radius(2);
+			@include g.transition;
+			
+			&:nth-of-type(1) { top: 0; }
+			&:nth-of-type(2) { top: 10px; }
+			&:nth-of-type(3) { bottom: 0; }
+		}
+		&._active_ &__item {
+			background: g.$white;
+			
+			&:nth-of-type(1) { transform: translateY(10px) rotate(-315deg); }
+			&:nth-of-type(2) { opacity: 0; }
+			&:nth-of-type(3) { transform: translateY(-10px) rotate(315deg); } 
+		}
+	}
+}

@@ -1,0 +1,24 @@
+@charset "utf-8";
+@use "../../global/_" as g;
+.e-a-txt-arrow {
+	position: relative;
+	display: block;
+	padding: 0 0 0 1.25em;
+	color: g.$textColor;
+	@include g.m-paragraph;
+
+	&::before {
+		content: '\f105';
+		position: absolute;
+		top: 3px;
+		left: 5px;
+		line-height: 1.2;
+		@include g.font-icon;
+	}
+
+	//余白設定 -------------------------------
+	& + & {
+		margin-top: 10px;
+	}
+	
+}

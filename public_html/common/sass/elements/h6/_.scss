@@ -1,0 +1,18 @@
+@charset "utf-8";
+@use "../../global/_" as g;
+.e-h6 {
+	color: g.$baseColor;
+	font-size: g.$fz-m;
+	@include g.font-bold;
+	@include g.m-section;
+
+	@include g.smMax {
+		font-size: g.$fz-s;
+	}
+	.e-h2 + &,
+	.e-h3 + &,
+	.e-h4 + &,
+	.e-h5 + & {
+		@include g.m-paragraph;
+	}
+}

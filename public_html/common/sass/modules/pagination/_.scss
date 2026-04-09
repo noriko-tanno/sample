@@ -1,0 +1,38 @@
+@charset "utf-8";
+@use "../../global/_" as g;
+.m-pagination {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	margin-top: calc(#{g.$m-paragraph} - 10px);
+	line-height: 1.4;
+
+	&__item {
+		margin: 10px 3px 0;
+	}
+	&__link {
+		display: block;
+		padding: 10px 15px;
+		background: g.$white;
+		border: 1px solid g.$baseColor;
+		color: g.$baseColor;
+		text-decoration: none;
+		@include g.radius(3);
+		@include g.transition;
+
+		@include g.smMax {
+			padding: 8px 12px;
+		}
+		&._current_ {
+			background: g.$baseColor;
+			color: g.$white;
+			opacity: 1;
+		}
+		@include g.hover {
+			background: g.$baseColor;
+			color: g.$white;
+			opacity: 1;
+		}
+	}
+}

@@ -1,0 +1,49 @@
+@charset "utf-8";
+@use "../../global/_" as g;
+.c-float {
+	display: flow-root;
+	@include g.m-paragraph;
+
+	&__item {
+		max-width: 50%;
+
+		@include g.smMax {
+		}
+		img {
+			max-width: 100%;
+		}
+		& + * {
+			& > *:first-child {
+				margin-top: 0;
+			}
+		}
+	}
+	&._left_ &__item {
+		float: left;
+		margin-right: 20px;
+
+		@include g.smMax {
+			margin-right: 15px;
+		}
+	}
+	&._right_ &__item {
+		float: right;
+		margin-left: 20px;
+
+		@include g.smMax {
+			margin-left: 15px;
+		}
+	}
+	@include g.smMax {
+		&._sm-col1_ &__item {
+			float: none;
+			max-width: none;
+			width: 100%;
+			margin: 0 auto;
+			text-align: center;
+		}
+		&._sm-col1_ &__item + * {
+			margin-top: g.$m-paragraph-sm;
+		}
+	}
+}

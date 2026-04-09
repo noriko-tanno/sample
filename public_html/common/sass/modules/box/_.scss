@@ -1,0 +1,20 @@
+@charset "utf-8";
+@use "../../global/_" as g;
+.m-box {
+	@include g.m-paragraph;
+	padding: 40px;
+	background: g.$white;
+
+	@include g.smMax {
+		padding: 15px;
+	}
+	& > *:first-child {
+		margin-top: 0;
+	}
+	&._gray_ {
+		background: #f2f2f2;
+	}
+	&._line-gray_ {
+		border: 1px solid g.$lineColor;
+	}
+}

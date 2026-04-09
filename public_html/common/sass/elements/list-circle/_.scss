@@ -1,0 +1,28 @@
+@charset "utf-8";
+@use "../../global/_" as g;
+.e-list-circle {
+	@include g.m-paragraph;
+
+	& > li {
+		position: relative;
+		padding-left: 15px;
+
+		&:not(:first-child) {
+			margin-top: 5px;
+		}
+		&::before {
+			content: '';
+			position: absolute;
+			top: 0.7em;
+			left: 0;
+			display: block;
+			background: g.$baseColor;
+			@include g.circle(6);
+		}
+	}
+	&._black_ > li {
+		&::before {
+			background: g.$textColor;
+		}
+	}
+}

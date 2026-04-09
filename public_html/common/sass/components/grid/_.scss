@@ -1,0 +1,121 @@
+@charset "utf-8";
+@use "../../global/_" as g;
+.c-grid {
+	@include g.m-paragraph;
+
+	&:not([class*="_col"]) {
+		display: grid;
+		grid-template-columns: repeat(12, 1fr);
+		gap: g.$gap g.$gap;
+
+		@include g.smMax {
+			gap: g.$gap-sm g.$gap-sm;
+		}
+	}
+	.__col {
+		@for $i from 1 through g.$maxcol {
+			&._col-#{$i}_ {
+				@include g.column($i);
+			}
+			@include g.lgMax {
+				&._col-lg-#{$i}_ { @include g.column($i); }
+
+				@include g.mdMax {
+					&._col-md-#{$i}_ { @include g.column($i); }
+
+					@include g.smMax {
+						&._col-sm-#{$i}_ { @include g.column($i); }
+					}
+				}
+			}
+		}
+		img {
+			max-width: 100%;
+		}
+		& > *:first-child {
+			margin-top: 0;
+		}
+	}
+	&._stretch_ {
+		.__col {
+			display: flex;
+		}
+	}
+
+	&._col2_,
+	&._col3_,
+	&._col4_,
+	&._col5_,
+	&._col6_ {
+		display: grid;
+		grid-template-rows: auto;
+		gap: g.$gap g.$gap;
+	}
+	
+	//PC 2カラム -----------------------------------
+	&._col2_ {
+		grid-template-columns: repeat(2, 1fr);
+
+		&._auto-fit_ {
+			grid-template-columns: repeat(auto-fit, minmax(482px, 1fr)); // ブラウザ幅 1024px 以下で 1カラムを想定
+		}
+	}
+
+	//PC 3カラム -----------------------------------
+	&._col3_ {
+		grid-template-columns: repeat(3, 1fr);
+
+		&._auto-fit_ {
+		}
+	}
+
+	//PC 4カラム -----------------------------------
+	&._col4_ {
+		grid-template-columns: repeat(4, 1fr);
+
+		&._auto-fit_ {
+			@include g.mdMax {
+				grid-template-columns: repeat(auto-fit, minmax(229px, 1fr)); // ブラウザ幅 769px で 3カラムを想定
+			}
+		}
+	}
+
+	//PC 5カラム -----------------------------------
+	&._col5_ {
+		grid-template-columns: repeat(5, 1fr);
+
+		&._auto-fit_ {
+			@include g.mdMax {
+				grid-template-columns: repeat(auto-fit, minmax(229px, 1fr)); // ブラウザ幅 769px で 3カラムを想定
+			}
+		}
+	}
+
+	//PC 6カラム -----------------------------------
+	&._col6_ {
+		grid-template-columns: repeat(6, 1fr);
+
+		&._auto-fit_ {
+			@include g.mdMax {
+				grid-template-columns: repeat(auto-fit, minmax(229px, 1fr)); // ブラウザ幅 769px で 3カラムを想定
+			}
+		}
+	}
+
+	@include g.smMax {
+		// SP表示は2カラムを基本とする（PC 2～5カラム） -----------------------------------
+		&._col2_,
+		&._col3_,
+		&._col4_,
+		&._col5_,
+		&._col6_ {
+			grid-template-columns: repeat(2, 1fr);
+			gap: g.$gap-sm g.$gap-sm;
+		}
+
+		// SP 強制1カラム -----------------------------------
+		&._sm-col1_ {
+			grid-template-columns: 1fr;
+		}
+	}
+}

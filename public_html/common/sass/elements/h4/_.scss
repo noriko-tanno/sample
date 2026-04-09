@@ -1,0 +1,33 @@
+@charset "utf-8";
+@use "../../global/_" as g;
+.e-h4 {
+	position: relative;
+	padding: 0 0 15px;
+	border-bottom: 1px solid g.$lineColor;
+	font-size: g.$fz-xxl;
+	line-height: 1.4;
+	@include g.font-bold;
+	@include g.m-section;
+
+	@include g.smMax {
+		padding: 0 0 10px;
+		font-size: g.$fz-l;
+	}
+	&::after {
+		position: absolute;
+		left: 0;
+		bottom: -1px;
+		content: '';
+		width: 115px;
+		border-bottom: 1px solid g.$baseColor;
+
+		@include g.smMax {
+			width: 58px;
+		}
+	}
+
+	.e-h2 + &,
+	.e-h3 + & {
+		@include g.m-paragraph;
+	}
+}

@@ -1,0 +1,26 @@
+@charset "utf-8";
+@use "../../global/_" as g;
+.c-table-slide {
+	@include g.m-paragraph;
+
+	&__coution {
+		font-size: g.$fz-xxs;
+		
+		@include g.smMin {
+			display: none;
+		}
+	}
+	&__body {
+		margin-top: g.$m-xxxs;
+		overflow: auto;
+		overflow-scrolling: touch;
+		
+		table {
+			margin-top: 0;
+			white-space: nowrap;
+		}
+	}
+	&__body + &__coution {
+		margin-top: g.$m-xxxs;
+	}
+}

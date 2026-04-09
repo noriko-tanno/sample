@@ -1,0 +1,84 @@
+@charset "utf-8";
+@use "../../global/_" as g;
+.e-btn-arrow {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: min(150px, 100%);
+	min-height: 50px;
+	padding: 8px 30px;
+	background: g.$baseColor;
+	border: 1px solid transparent;
+	color: g.$white;
+	text-align: center;
+	text-decoration: none;
+	line-height: 1.4;
+	@include g.transition;
+	@include g.radius(3);
+	cursor: pointer;
+
+	@include g.smMax {
+		height: 40px;
+	}
+	.__ico {
+		@include g.centering-elements(false, true);
+		
+		&:first-child {
+			left: 15px;
+
+			@include g.smMax {
+				left: 10px;
+			}
+		}
+		&:last-child {
+			right: 15px;
+
+			@include g.smMax {
+				right: 10px;
+			}
+		}
+	}
+	@include g.hover {
+		background: g.$white;
+		border-color: g.$baseColor;
+		color: g.$baseColor;
+	}
+	&._disabled_ {
+		opacity: .5;
+		pointer-events: none;
+	}
+	
+	//サイズオプション Lサイズ-------------------------------
+	&._w-l_ {
+		min-width: min(300px, 100%);
+		min-height: 60px;
+		font-size: g.$fz-m;
+
+		@include g.smMax {
+			min-height: 50px;
+		}
+	}
+	//サイズオプション Sサイズ-------------------------------
+	&._w-s_ {
+		min-height: 40px;
+
+		@include g.smMax {
+			min-height: 35px;
+			padding-left: 20px;
+			padding-right: 20px;
+			font-size: g.$fz-xxs;
+		}
+	}
+	//カラーオプション アウトライン-------------------------------
+	&._outline_ {
+		background: g.$white;
+		border-color: g.$baseColor;
+		color: g.$baseColor;
+
+		@include g.hover {
+			background: g.$baseColor;
+			color: g.$white;
+		}
+	}
+}

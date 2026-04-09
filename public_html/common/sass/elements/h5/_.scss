@@ -1,0 +1,20 @@
+@charset "utf-8";
+@use "../../global/_" as g;
+.e-h5 {
+	padding: 3px 0 3px 15px;
+	border-left: 3px solid g.$baseColor;
+	font-size: g.$fz-l;
+	line-height: 1.4;
+	@include g.font-bold;
+	@include g.m-section;
+
+	@include g.smMax {
+		padding: 2px 0 2px 10px;
+		font-size: g.$fz-m;
+	}
+	.e-h2 + &,
+	.e-h3 + &,
+	.e-h4 + & {
+		@include g.m-paragraph;
+	}
+}

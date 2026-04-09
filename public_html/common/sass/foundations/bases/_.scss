@@ -1,0 +1,49 @@
+@charset "utf-8";
+@use "../../global/_" as g;
+
+html {
+	@include g.smMin {
+		overflow-y: scroll;
+	}
+	@include g.smBtMd {
+		font-size: calc(100vw / 102.4);
+	}
+}
+body {
+	@include g.font-normal;
+}
+a {
+	color: g.$baseColor;
+	text-decoration: underline 1px solid;
+	transition: text-decoration .3s ease;
+	
+	@include g.hover {
+		text-decoration-color:  transparent;
+	}
+}
+sup {
+	vertical-align: super;
+}
+input,
+textarea {
+	appearance: none;
+	max-width: 100%;
+}
+input,
+select,
+textarea {
+	@include g.smMax {
+		font-size: g.$fz-m !important;
+	}
+}	
+input::placeholder {
+	opacity: .5;
+}
+button,
+input[type="button"],
+input[type="submit"] {
+	appearance: none;
+}
+p {
+	@include g.m-paragraph;
+}

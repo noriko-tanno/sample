@@ -1,0 +1,38 @@
+@charset "utf-8";
+@use "../../global/_" as g;
+.l-footer {
+	margin-top: 80px;
+	border-top: 1px solid g.$lineColor;
+	text-align: center;
+	line-height: 1.6;
+
+	@include g.smMax {
+		margin-top: 60px;
+	}
+	&-logo {
+		margin: 40px 0;
+
+		@include g.smMax {
+			margin: 20px 0;
+		}
+		&__link {
+			display: block;
+			width: 210px;
+			margin: 0 auto;
+
+			@include g.smMax {
+				width: 150px;
+			}
+		}
+		&__address {
+			margin-top: 15px;
+			font-size: g.$fz-xxs;
+		}
+	}
+	&-copyright {
+		padding: 15px 0;
+		background: g.$baseColor;
+		color: g.$white;
+		font-size: g.$fz-xxs;
+	}
+}
