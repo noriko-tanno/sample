@@ -1,5 +1,3 @@
-// es6形式のjsの記述があるファイルの先頭には下記のimport文を追加すること！！
-//  import '@babel/polyfill'
 const mix = require('laravel-mix');
 const glob = require('glob');
 
@@ -9,7 +7,7 @@ glob.sync("./public_html/common/src/js/*js").forEach(function (file) {
 });
 
 // sass設定
-glob.sync('./public_html/common/sass/!(_)*scss').map(function  (file) {     // アンダースコアが入ってないscssファイルをビルド対象とする
+glob.sync('./public_html/common/sass/!(_)*scss').map(function  (file) {
     mix.sass(file, './public_html/common/css');
 });
 
