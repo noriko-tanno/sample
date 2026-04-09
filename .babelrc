@@ -1,0 +1,19 @@
+{
+    "presets": [
+        [
+            "@babel/preset-env",
+            {
+                "modules": false,
+                "targets": {
+                    "browsers": [
+                        "last 2 versions",
+                        "ie >= 11",
+                        "Android >= 4"
+                    ]
+                },
+                "useBuiltIns": "entry",
+                "corejs": 3
+            }
+        ]
+    ]
+}

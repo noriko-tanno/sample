@@ -1,0 +1,59 @@
+{
+    "env": {
+        "browser": true,
+        "commonjs": true,
+        "es6": true,
+        "jquery": true
+    },
+    "extends": [
+        "eslint:all",
+        "plugin:vue/strongly-recommended",
+        "plugin:prettier/recommended",
+        "prettier/vue"
+    ],
+    "parserOptions": {
+        "sourceType": "module"
+    },
+    "rules": {
+        "prettier/prettier": "error",
+        "id-length": "off",
+        "no-multi-assign": "off",
+        "no-new": "off",
+        "new-cap": "off",
+        "sort-keys": "off",
+        "func-names": "off",
+        "no-invalid-this": "off",
+        "no-negated-condition": "off",
+        "no-magic-numbers": "off",
+        "no-unused-vars": [
+            "error",
+            {
+                "args": "none"
+            }
+        ],
+        "camelcase": "off",
+        "vue/html-self-closing": [
+            "error",
+            {
+                "html": {
+                    "void": "always"
+                }
+            }
+        ],
+        "vue/max-attributes-per-line": [
+            "error",
+            {
+                "singleline": 5,
+                "multiline": {
+                    "max": 1,
+                    "allowFirstLine": false
+                }
+            }
+        ],
+        "max-statements": "off",
+        "vue/prop-name-casing": [
+            "error",
+            "snake_case"
+        ]
+    }
+}
