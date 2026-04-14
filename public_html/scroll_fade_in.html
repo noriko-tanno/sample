@@ -1,0 +1,129 @@
+<!doctype html>
+<html prefix="og: http://ogp.me/ns#" lang="ja">
+    <head>
+		<!--============================================== html_head_above -->
+		<!--#include virtual="/common/inc/html_head_above.html" -->
+		<!--============================================== /html_head_above -->
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta charset="utf-8">
+        <title></title>
+        <meta name="description" content="">
+        <meta name="keywords" content="">
+        <meta property="og:title" content="">
+        <meta property="og:description" content="">
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="http://xxxxx/">
+        <meta property="og:image" content="http://xxxxx/common/img/common/og_image.png">
+        <meta property="og:image:alt" content="">
+		<!--============================================== html_head -->
+		<!--#include virtual="/common/inc/html_head.html" -->
+		<!--============================================== /html_head -->
+        <style>
+            .fade-card {
+                opacity: 0;
+                transform: translateY(15px);
+                transition: opacity .6s ease, transform .6s ease;
+                background: var(--color-background-primary);
+                border: 0.5px solid #ddd;
+                border-radius: 4px;
+                padding: 1.25rem 1.5rem;
+                margin-top: 2rem;
+            }
+            .fade-card.visible {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            .scroll-hint {
+                text-align: center;
+                color: var(--color-text-secondary);
+                font-size: 14px;
+                padding: 1rem 0 0.5rem;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 6px;
+            }
+        </style>
+    </head>
+
+    <body>
+        <!--============================================== body_head -->
+        <!--#include virtual="/common/inc/body_head.html" -->
+        <!--============================================== /body_head -->
+
+        <div class="t-wrap">
+            <!--============================================== header -->
+            <!--#include virtual="/common/inc/header.html" -->
+            <!--============================================== /header -->
+
+            <!-- .l-contents -->
+            <main class="l-contents">
+
+
+                <div class="scroll-hint" style="height: 3000px;">
+                    <span>下にスクロールするとカードがふわっと現れます</span>
+                </div>
+
+                <div class="fade-card">
+                    <p>シンプルなUI設計</p>
+                    <p>ユーザーが迷わないよう、情報の優先順位を明確にしたレイアウトを心がけます。</p>
+                </div>
+
+                <div class="fade-card">
+                    <p>IntersectionObserver API</p>
+                    <p>スクロール検知には IntersectionObserver を使うのが現代的なアプローチです。</p>
+                </div>
+
+                <div class="fade-card">
+                    <p>CSS Transition で滑らかに</p>
+                    <p>opacity と translateY の組み合わせで、軽やかな登場感を演出できます。</p>
+                </div>
+
+                <div class="fade-card">
+                    <p>GPU 合成レイヤーを活用</p>
+                    <p>transformとopacityはGPUで処理されるため、レイアウトの再計算が起きずスムーズに動きます。</p>
+                </div>
+
+                <div class="fade-card">
+                    <p>モーション設定を尊重する</p>
+                    <p>prefers-reduced-motion を使って、アニメーションが苦手なユーザーにも配慮しましょう。</p>
+                </div>
+
+            </main>
+            <!-- /.l-contents -->
+
+
+            <!--============================================== footer -->
+            <!--#include virtual="/common/inc/footer.html" -->
+            <!--============================================== /footer -->
+        </div>
+
+        <!--============================================== html_foot -->
+        <!--#include virtual="/common/inc/html_foot.html" -->
+        <!--============================================== /html_foot -->
+        <script>
+            const cards = document.querySelectorAll('.fade-card');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    const delay = 800;
+                    setTimeout(() => {
+                    entry.target.classList.add('visible');
+                    }, i * delay);
+                }
+                });
+            }, { threshold: 1 });
+
+            cards.forEach(card => observer.observe(card));
+
+            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (prefersReduced) {
+                cards.forEach(card => {
+                card.style.transition = 'none';
+                card.classList.add('visible');
+                });
+            }
+        </script>
+    </body>
+</html>

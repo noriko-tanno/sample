@@ -154,6 +154,7 @@
 		top: 50%;
 		left: 50%;
 		translate: -50% -50%;
+		transform: translate(-50%, -50%);
 	} @else if $horizontal {
 		left: 50%;
 		translate: -50% 0;
